@@ -1,0 +1,153 @@
+{
+ "actions": [],
+ "creation": "2026-01-01 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "connection_section",
+  "base_url",
+  "model",
+  "api_key",
+  "column_break_conn",
+  "temperature",
+  "enable_thinking",
+  "request_timeout",
+  "embedding_section",
+  "embedding_base_url",
+  "embedding_model",
+  "column_break_embed",
+  "top_k",
+  "max_tool_iterations",
+  "access_section",
+  "allowed_doctypes",
+  "enable_reports"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Qwen3 Connection"
+  },
+  {
+   "default": "http://localhost:11434/v1",
+   "description": "OpenAI-compatible base URL. Ollama: http://localhost:11434/v1  \u00b7  vLLM: http://localhost:8000/v1",
+   "fieldname": "base_url",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Base URL",
+   "reqd": 1
+  },
+  {
+   "default": "qwen3:8b",
+   "description": "Ollama tag (e.g. qwen3:8b) or vLLM model id (e.g. Qwen/Qwen3-8B).",
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Model",
+   "reqd": 1
+  },
+  {
+   "description": "Optional. Only needed if your vLLM/gateway enforces an API key. Ollama ignores it.",
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key"
+  },
+  {
+   "fieldname": "column_break_conn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0.3",
+   "fieldname": "temperature",
+   "fieldtype": "Float",
+   "label": "Temperature"
+  },
+  {
+   "default": "0",
+   "description": "Qwen3 thinking mode. Leave OFF for faster, cleaner answers with tool-calling.",
+   "fieldname": "enable_thinking",
+   "fieldtype": "Check",
+   "label": "Enable Thinking"
+  },
+  {
+   "default": "120",
+   "fieldname": "request_timeout",
+   "fieldtype": "Int",
+   "label": "Request Timeout (s)"
+  },
+  {
+   "fieldname": "embedding_section",
+   "fieldtype": "Section Break",
+   "label": "Embeddings (RAG)"
+  },
+  {
+   "description": "Leave blank to reuse the Base URL above.",
+   "fieldname": "embedding_base_url",
+   "fieldtype": "Data",
+   "label": "Embedding Base URL"
+  },
+  {
+   "default": "bge-m3",
+   "description": "Multilingual embedding model (bge-m3 handles Arabic + English well). Pull it first: ollama pull bge-m3",
+   "fieldname": "embedding_model",
+   "fieldtype": "Data",
+   "label": "Embedding Model"
+  },
+  {
+   "fieldname": "column_break_embed",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "5",
+   "fieldname": "top_k",
+   "fieldtype": "Int",
+   "label": "Retrieved Chunks (top_k)"
+  },
+  {
+   "default": "5",
+   "fieldname": "max_tool_iterations",
+   "fieldtype": "Int",
+   "label": "Max Tool Iterations"
+  },
+  {
+   "fieldname": "access_section",
+   "fieldtype": "Section Break",
+   "label": "Cross-Module Access"
+  },
+  {
+   "description": "Optional allowlist of DocTypes the assistant may read (comma or newline separated). Leave BLANK to allow every DocType the user already has read permission on. Use it to hide sensitive record types. User permissions are always enforced on top of this.",
+   "fieldname": "allowed_doctypes",
+   "fieldtype": "Small Text",
+   "label": "Allowed DocTypes"
+  },
+  {
+   "default": "0",
+   "description": "Allow the assistant to run saved Query/Script Reports (respects the user's report permissions).",
+   "fieldname": "enable_reports",
+   "fieldtype": "Check",
+   "label": "Enable Report Execution"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-01-01 00:00:00",
+ "modified_by": "Administrator",
+ "module": "ERP Assistant",
+ "name": "ERP Assistant Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "role": "HR Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,60 @@
+{
+ "actions": [],
+ "creation": "2026-01-01 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "source_document",
+  "document_title",
+  "content",
+  "embedding"
+ ],
+ "fields": [
+  {
+   "fieldname": "source_document",
+   "fieldtype": "Link",
+   "options": "ERP Assistant Document",
+   "label": "Source Document",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "document_title",
+   "fieldtype": "Data",
+   "label": "Document Title",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Long Text",
+   "label": "Content"
+  },
+  {
+   "description": "JSON-encoded embedding vector.",
+   "fieldname": "embedding",
+   "fieldtype": "Long Text",
+   "label": "Embedding"
+  }
+ ],
+ "links": [],
+ "modified": "2026-01-01 00:00:00",
+ "modified_by": "Administrator",
+ "module": "ERP Assistant",
+ "name": "ERP Assistant Chunk",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "role": "HR Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
